@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الموظفين - نظام إدارة المهام</title>
+    
+    <!-- Bootstrap RTL CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="bg-white bg-opacity-25 p-2 rounded">
+                        <i class="fas fa-tasks fa-lg"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-0">نظام إدارة المهام</h5>
+                        <small class="opacity-75">إدارة وتتبع المهام</small>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tasks.html">
+                            <i class="fas fa-tasks"></i>
+                            <span>إدارة المهام</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="users.html">
+                            <i class="fas fa-users"></i>
+                            <span>إدارة الموظفين</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="files.html">
+                            <i class="fas fa-folder-open"></i>
+                            <span>مكتبة الملفات</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-link d-md-none" id="toggleSidebar">
+                            <i class="fas fa-bars fa-lg"></i>
+                        </button>
+                        <div>
+                            <h4 class="mb-0">إدارة الموظفين</h4>
+                            <small class="text-muted">إضافة وإدارة الموظفين</small>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <!-- Notifications -->
+                        <div class="dropdown">
+                            <button class="btn btn-link position-relative" type="button" id="notificationsDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-bell fa-lg text-muted"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationsBadge">
+                                    0
+                                </span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" style="min-width: 300px;">
+                                <li class="dropdown-header">الإشعارات</li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li id="notificationsList" class="px-3 py-2 text-muted text-center">
+                                    لا توجد إشعارات
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- User Menu -->
+                        <div class="dropdown">
+                            <button class="btn btn-link d-flex align-items-center gap-2 text-decoration-none" type="button" data-bs-toggle="dropdown">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <span id="userInitial">A</span>
+                                </div>
+                                <div class="text-end d-none d-md-block">
+                                    <div class="fw-semibold text-dark" id="userName">المستخدم</div>
+                                    <small class="text-muted" id="userRole">مدير</small>
+                                </div>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="dashboard.html"><i class="fas fa-home me-2"></i>الرئيسية</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Header with Add Button -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 class="mb-1">الموظفين</h3>
+                        <p class="text-muted mb-0">إدارة جميع الموظفين في النظام</p>
+                    </div>
+                    <button class="btn btn-primary" id="addUserBtn">
+                        <i class="fas fa-user-plus me-2"></i>
+                        إضافة موظف جديد
+                    </button>
+                </div>
+
+                <!-- Search Card -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fas fa-search text-muted"></i>
+                                    </span>
+                                    <input 
+                                        type="text" 
+                                        class="form-control border-start-0 ps-0" 
+                                        id="searchInput"
+                                        placeholder="البحث عن موظف..."
+                                    >
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <select class="form-select" id="roleFilter">
+                                    <option value="">جميع الأدوار</option>
+                                    <option value="admin">مدير</option>
+                                    <option value="user">موظف</option>
+                                    <option value="viewer">مشاهد</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-2">
+                                <button class="btn btn-outline-secondary w-100" id="clearFiltersBtn">
+                                    <i class="fas fa-times me-2"></i>
+                                    مسح
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users List -->
+                <div id="usersContainer">
+                    <!-- Loading State -->
+                    <div class="text-center py-5" id="loadingState">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">جاري التحميل...</span>
+                        </div>
+                        <p class="text-muted mt-3">جاري تحميل الموظفين...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="text-center py-5 d-none" id="emptyState">
+                        <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">لا يوجد موظفين</h5>
+                    </div>
+
+                    <!-- Users Grid -->
+                    <div class="row g-4" id="usersList"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit User Modal -->
+    <div class="modal fade" id="userModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="userModalTitle">
+                        <i class="fas fa-user-plus text-primary me-2"></i>
+                        إضافة موظف جديد
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userForm">
+                        <input type="hidden" id="userId">
+                        
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label for="userName" class="form-label">الاسم <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="userNameInput" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">البريد الإلكتروني <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="userEmail" required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3" id="passwordField">
+                            <label for="userPassword" class="form-label">كلمة المرور <span class="text-danger" id="passwordRequired">*</span></label>
+                            <input type="password" class="form-control" id="userPassword">
+                            <small class="text-muted">اتركه فارغاً للاحتفاظ بكلمة المرور الحالية (عند التعديل)</small>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="mb-3">
+                            <label for="userRoleSelect" class="form-label">الدور <span class="text-danger">*</span></label>
+                            <select class="form-select" id="userRoleSelect" required>
+                                <option value="user">موظف</option>
+                                <option value="admin">مدير</option>
+                                <option value="viewer">مشاهد</option>
+                            </select>
+                            <small class="text-muted">
+                                <strong>مدير:</strong> كل الصلاحيات |
+                                <strong>موظف:</strong> إدارة المهام |
+                                <strong>مشاهد:</strong> عرض فقط
+                            </small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" id="saveUserBtn">
+                        <i class="fas fa-save me-2"></i>
+                        حفظ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="spinner-overlay d-none">
+        <div class="spinner-border text-light" role="status">
+            <span class="visually-hidden">جاري التحميل...</span>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.2/dist/axios.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/config.js"></script>
+    <script src="js/mock-api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/users.js"></script>
+</body>
+</html>

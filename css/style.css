@@ -1,0 +1,414 @@
+/* ==========================================
+   Global Styles
+   ========================================== */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    --light-color: #f8fafc;
+    --dark-color: #1e293b;
+    --border-radius: 12px;
+    --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --transition: all 0.3s ease;
+}
+
+/* fotn family */
+@font-face {
+    font-family: 'DIN_Next_LT_Arabic';
+    src: url('../fonts/DINNextLTArabic-Light.woff2') format('woff2'),
+        url('../fonts/DINNextLTArabic-Light.woff') format('woff');
+    font-family: 'DIN_Next_LT_Arabic';
+    font-weight: 300;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DIN_Next_LT_Arabic', sans-serif;
+    background-color: #f1f5f9;
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   Login Page Styles
+   ========================================== */
+.login-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.login-page .card {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease;
+}
+
+.logo-circle {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--box-shadow);
+}
+
+.logo-circle i {
+    color: white !important;
+}
+
+.input-group-text {
+    border: 1px solid #e2e8f0;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.demo-accounts {
+    border: 1px solid #e2e8f0;
+}
+
+/* ==========================================
+   Dashboard Layout
+   ========================================== */
+.dashboard-wrapper {
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: white;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.sidebar-menu {
+    padding: 1rem 0;
+}
+
+.sidebar-menu .nav-link {
+    padding: 0.875rem 1.5rem;
+    color: var(--dark-color);
+    transition: var(--transition);
+    border-right: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-menu .nav-link:hover {
+    background-color: #f8fafc;
+    color: var(--primary-color);
+}
+
+.sidebar-menu .nav-link.active {
+    background-color: #eff6ff;
+    color: var(--primary-color);
+    border-right-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.sidebar-menu .nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    margin-right: 280px;
+    transition: var(--transition);
+}
+
+.top-navbar {
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.content-area {
+    padding: 2rem;
+}
+
+/* ==========================================
+   Cards & Components
+   ========================================== */
+.stat-card {
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    color: white;
+    transition: var(--transition);
+    border: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card .icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-card.blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.stat-card.green {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.stat-card.orange {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.stat-card.red {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.stat-card.purple {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+}
+
+.stat-card.indigo {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+}
+
+/* Task Card */
+.task-card {
+    border-radius: var(--border-radius);
+    border: 1px solid #e2e8f0;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+    background: white;
+}
+
+.task-card:hover {
+    box-shadow: var(--box-shadow);
+    transform: translateX(-5px);
+}
+
+.task-card.status-assigned {
+    border-right: 4px solid #64748b;
+}
+
+.task-card.status-in_progress {
+    border-right: 4px solid #f59e0b;
+}
+
+.task-card.status-done {
+    border-right: 4px solid #10b981;
+}
+
+.task-card.status-pending_approval {
+    border-right: 4px solid #8b5cf6;
+}
+
+.task-card.status-rejected {
+    border-right: 4px solid #ef4444;
+}
+
+.task-card.status-overdue {
+    border-right: 4px solid #dc2626;
+    background-color: #fef2f2;
+}
+
+/* Badge Styles */
+.badge {
+    padding: 0.35rem 0.75rem;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+.badge.priority-low {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.badge.priority-medium {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge.priority-high {
+    background-color: #fed7aa;
+    color: #9a3412;
+}
+
+.badge.priority-urgent {
+    background-color: #fecaca;
+    color: #991b1b;
+    animation: pulse 2s infinite;
+}
+
+/* ==========================================
+   Utilities
+   ========================================== */
+.bg-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.rounded-4 {
+    border-radius: var(--border-radius) !important;
+}
+
+/* ==========================================
+   Animations
+   ========================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.5s ease;
+}
+
+/* ==========================================
+   Responsive Design
+   ========================================== */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(100%);
+        width: 100%;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-right: 0;
+    }
+
+    .content-area {
+        padding: 1rem;
+    }
+
+    .top-navbar {
+        padding: 1rem;
+    }
+}
+
+/* ==========================================
+   Loading Spinner
+   ========================================== */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.spinner-overlay .spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* ==========================================
+   Custom Scrollbar
+   ========================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ==========================================
+   Print Styles
+   ========================================== */
+@media print {
+    .sidebar,
+    .top-navbar,
+    .no-print {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-right: 0;
+    }
+}
